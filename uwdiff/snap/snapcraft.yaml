@@ -1,7 +1,7 @@
 name: uwdiff
 title: UwDiff
 base: core24
-version: '1.0.0'
+version: '2.0.0'
 summary: Compare two files or folders in any format or encoding, with the uvd command
 description: |
   UwDiff compares two files (or two folders) and shows what changed. The GUI (UwDiff) and the command line (uvd) use the same comparison engine.
@@ -54,8 +54,8 @@ parts:
     plugin: nil
     # GitHub Releases の Linux 版をそのまま詰める（ビルドはしない）
     source:
-      - on amd64: https://github.com/amru195704/UwDiff/releases/download/v1.0.0/UwDiff-1.0.0-linux-x86_64.tar.gz
-      - on arm64: https://github.com/amru195704/UwDiff/releases/download/v1.0.0/UwDiff-1.0.0-linux-aarch64.tar.gz
+      - on amd64: https://github.com/amru195704/UwDiff/releases/download/v2.0.0/UwDiff-2.0.0-linux-x86_64.tar.gz
+      - on arm64: https://github.com/amru195704/UwDiff/releases/download/v2.0.0/UwDiff-2.0.0-linux-aarch64.tar.gz
     source-type: tar
     # 配布物は UwDiff-<版>/ の下に入っている。展開のしかたで一段下がっていても、いなくても opt/uwdiff に置く
     override-build: |
