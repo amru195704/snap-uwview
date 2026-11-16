@@ -44,6 +44,7 @@ website: https://uvp.y42u.net/en/uwdiff-en/
 source-code: https://github.com/amru195704/UwDiff
 issues: https://github.com/amru195704/UwDiff/issues
 contact: https://github.com/amru195704/UwDiff/issues
+icon: snap/gui/uwdiff.png
 
 platforms:
   amd64:

@@ -6,6 +6,7 @@ GenericName[ja]=ファイル・フォルダの比較
 Comment=Compare two files or folders in any format or encoding
 Comment[ja]=2つのファイル・フォルダを、形式や文字コードを問わず比べる
 Exec=uwdiff
+Icon=${SNAP}/meta/gui/uwdiff.png
 Terminal=false
 Categories=Utility;TextTools;Development;
 Keywords=diff;compare;csv;excel;text;

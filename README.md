@@ -54,7 +54,7 @@ The snap for [UwDiff](https://github.com/amru195704/UwDiff), UwView's sister too
 
 First release: register `uwdiff` at snapcraft.io (same account); re-export store credentials for both snaps (`--snaps=uwview,uwdiff`) and overwrite `SNAPCRAFT_STORE_CREDENTIALS`; run Actions → **snap-uwdiff**; test with `sudo snap install uwdiff --edge` and `uwdiff.uvd ~/a.log ~/b.log -open`; fill the listing; promote edge to stable. Version bumps work the same way with `uwdiff/snap/snapcraft.yaml`.
 
-Known gaps: no icon yet (add `uwdiff/snap/gui/uwdiff.png`, `icon:` in `snapcraft.yaml` and `Icon=${SNAP}/meta/gui/uwdiff.png` in the `.desktop` once available); UwDiff's release archive unpacks into `UwDiff-<version>/` (UwView unpacks flat), handled in `override-build`; only the YAML syntax has been verified so far.
+Icon: `uwdiff/snap/gui/uwdiff.png` (the same picture as the app icon since UwDiff 2.0.1), set by `icon:` in `snapcraft.yaml` and `Icon=${SNAP}/meta/gui/uwdiff.png` in the `.desktop`. Known gaps: UwDiff's release archive unpacks into `UwDiff-<version>/` (UwView unpacks flat), handled in `override-build`; only the YAML syntax has been verified so far.
 
 ---
 
@@ -133,6 +133,6 @@ UwView の姉妹ツール [UwDiff](https://github.com/amru195704/UwDiff)（2つ�
 ## 制限・未確認
 
 - 読めるのはホームフォルダの下と、connect したときの /media・/mnt。
-- **アイコンが無い**（UwDiff のリポに画像が無い）。用意できたら `uwdiff/snap/gui/uwdiff.png` に置き、`snapcraft.yaml` に `icon: snap/gui/uwdiff.png`、`.desktop` に `Icon=${SNAP}/meta/gui/uwdiff.png` を足す。
+- アイコンは `uwdiff/snap/gui/uwdiff.png`（UwDiff 2.0.1 から付いたアプリのアイコンと同じ絵）。`snapcraft.yaml` の `icon: snap/gui/uwdiff.png` と、`.desktop` の `Icon=${SNAP}/meta/gui/uwdiff.png` で使う。
 - UwDiff の配布物は `UwDiff-<版>/` の下に入っている（UwView は直下）。`override-build` でどちらの形でも `opt/uwdiff` に置く。
 - 確かめたのは YAML の書式だけ。snap の作成と起動は、上の 3・4 で初めて確かめる。
