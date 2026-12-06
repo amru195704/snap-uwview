@@ -4,6 +4,11 @@
 name: snap
 on:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Snap Store の edge に出す（外すと作るだけ）'
+        type: boolean
+        default: true
   push:
     tags: ['v*']
 jobs:
@@ -13,16 +18,25 @@ jobs:
         runner: [ubuntu-24.04, ubuntu-24.04-arm]
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: snapcore/action-build@v1
+      - uses: actions/checkout@v7
+      # snapcore/action-build・action-publish は Node 20 のままなので使わず、snapcraft を直接動かす（2026-12-06）。
+      - uses: canonical/setup-lxd@v1
+      - name: snapcraft を入れる
+        run: sudo snap install snapcraft --classic
+      - name: snap を作る
         id: build
-      - uses: actions/upload-artifact@v4
+        working-directory: .
+        run: |
+          snapcraft pack --use-lxd
+          f=$(ls -t *.snap | head -1)
+          echo "snap=$PWD/$f" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
         with:
           name: snap-${{ matrix.runner }}
           path: ${{ steps.build.outputs.snap }}
-      - uses: snapcore/action-publish@v1
+      - name: Snap Store の edge に出す
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.publish }}
         env:
           SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
-        with:
-          snap: ${{ steps.build.outputs.snap }}
-          release: edge
+          SNAP_FILE: ${{ steps.build.outputs.snap }}
+        run: snapcraft upload --release=edge "$SNAP_FILE"
