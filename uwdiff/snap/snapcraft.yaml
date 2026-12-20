@@ -1,15 +1,16 @@
 name: uwdiff
 title: UwDiff
 base: core24
-version: '2.0.4'
-summary: Compare two files or folders in any format or encoding, with the uvd command
+version: '3.1.0'
+summary: Compare two text, CSV or TSV files, or two folders, with the uvd command
 description: |
   UwDiff compares two files (or two folders) and shows what changed. The GUI (UwDiff) and the command line (uvd) use the same comparison engine.
 
   * Text, compared line by line with the order kept; the output is a unified diff, the same format as `diff -u`.
-  * CSV, TSV and Excel matched by key columns, even when the row order differs; one line per changed cell.
+  * CSV and TSV matched by key columns, even when the row order differs; one line per changed cell.
   * Order-independent comparison, and folder vs folder (only in old, only in new, different, same).
-  * Inside seven compressed formats (gz, bz2, xz, lzma, zst, lz4, br) and the text of Word, Excel and PDF files.
+  * Leave out columns or parts of a line that always differ, and compare numbers with a tolerance.
+  * Write the result as a single HTML report (-html).
   * Encodings detected automatically (UTF-8, Shift_JIS/CP932, EUC-JP, UTF-16); old and new may differ.
   * Add -open and the result appears in the window. Exit codes are the same as diff (0 same, 1 different, 2 error).
 
@@ -31,6 +32,8 @@ description: |
       uvd old.csv new.csv -key id -open
 
   `uwdiff` opens the GUI.
+
+  From 3.1.0, UwDiff does not compare compressed files, Word, Excel or PDF.
 
   **Where the snap can read**
 
@@ -55,8 +58,8 @@ parts:
     plugin: nil
     # GitHub Releases の Linux 版をそのまま詰める（ビルドはしない）
     source:
-      - on amd64: https://github.com/amru195704/UwDiff/releases/download/v2.0.4/UwDiff-2.0.4-linux-x86_64.tar.gz
-      - on arm64: https://github.com/amru195704/UwDiff/releases/download/v2.0.4/UwDiff-2.0.4-linux-aarch64.tar.gz
+      - on amd64: https://github.com/amru195704/UwDiff/releases/download/v3.1.0/UwDiff-3.1.0-linux-x86_64.tar.gz
+      - on arm64: https://github.com/amru195704/UwDiff/releases/download/v3.1.0/UwDiff-3.1.0-linux-aarch64.tar.gz
     source-type: tar
     # 配布物は UwDiff-<版>/ の下に入っている。展開のしかたで一段下がっていても、いなくても opt/uwdiff に置く
     override-build: |
